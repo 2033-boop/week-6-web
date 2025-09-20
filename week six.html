@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Web Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #f4f4f4;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    nav {
+      background: #333;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    nav button {
+      background: #555;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    nav button:hover {
+      background: #777;
+    }
+
+    section {
+      padding: 20px;
+      margin: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      transition: border 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border: 1px solid #333;
+      outline: none;
+    }
+
+    .error {
+      border: 2px solid red !important;
+    }
+
+    .dark-mode {
+      background: #121212;
+      color: #f4f4f4;
+    }
+
+    .dark-mode section {
+      background: #1e1e1e;
+    }
+
+    .dark-mode nav {
+      background: #1c1c1c;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>My Interactive Page</h1>
+    <button id="themeToggle">🌙 Toggle Dark Mode</button>
+  </nav>
+
+  <section>
+    <h2>Live Text Counter</h2>
+    <textarea id="message" placeholder="Type something..." maxlength="200"></textarea>
+    <p><span id="charCount">0</span>/200 characters</p>
+  </section>
+  
+  <section>
+    <h2>Contact Form</h2>
+    <form id="contactForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email">
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" placeholder="Enter password">
+
+      <br><br>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="formMessage"></p>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const themeToggle = document.getElementById("themeToggle");
+      const body = document.body;
+      themeToggle.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+      });
+
+      const messageInput = document.getElementById("message");
+      const charCount = document.getElementById("charCount");
+
+      messageInput.addEventListener("input", () => {
+        charCount.textContent = messageInput.value.length;
+      });
+
+      const form = document.getElementById("contactForm");
+      const formMessage = document.getElementById("formMessage");
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+
+      function setError(input, message) {
+        input.classList.add("error");
+        formMessage.textContent = message;
+        formMessage.style.color = "red";
+      }
+
+      function clearError(input) {
+        input.classList.remove("error");
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault(); // Stop default submission
+        let isValid = true;
+
+        clearError(nameInput);
+        clearError(emailInput);
+        clearError(passwordInput);
+
+        if (nameInput.value.trim().length < 3) {
+          setError(nameInput, "❌ Name must be at least 3 characters.");
+          isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+          setError(emailInput, "❌ Invalid email format.");
+          isValid = false;
+        } else if (passwordInput.value.trim().length < 6) {
+          setError(passwordInput, "❌ Password must be at least 6 characters.");
+          isValid = false;
+        }
+
+        if (isValid) {
+          formMessage.textContent = "✅ Form submitted successfully!";
+          formMessage.style.color = "green";
+          form.reset();
+          charCount.textContent = 0;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
